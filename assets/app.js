@@ -765,7 +765,7 @@
           h('ol', { class: 'req-steps' + (item.stepsStyle === 'hebrew' ? ' heb' : '') }, item.steps.map((s) => h('li', {}, h('strong', {}, s.title), h('span', {}, s.text)))))
         : null,
       ...(item.lists || []).map((l) => h('div', { class: 'req-block' }, h('h3', {}, l.title),
-        h('ol', { class: 'req-list' }, l.items.map((x) => h('li', {}, x))))),
+        h('ol', { class: 'req-list' }, l.items.map((x) => h('li', {}, h('span', { dir: 'ltr' }, x)))))),
       item.total ? h('p', { class: 'req-total' }, item.total) : null,
       item.example
         ? h('div', { class: 'req-block' }, h('h3', {}, 'דוגמה'),

@@ -420,6 +420,8 @@ h2.withicon { display: flex; justify-content: space-between; align-items: center
 .plan-folder[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: 14px; }
 .plan-folder > .gal { padding: 0 14px 14px; }
 .req-steps.heb { list-style-type: hebrew; }
-.req-list { margin: .3em 0 0; padding-inline-start: 2em; column-count: 2; column-gap: 24px; }
-.req-list li { margin-bottom: .25em; unicode-bidi: plaintext; break-inside: avoid; }
+.req-list { list-style: none; counter-reset: rl; margin: .3em 0 0; padding: 0; column-count: 2; column-gap: 24px; }
+.req-list li { counter-increment: rl; display: flex; gap: .5em; margin-bottom: .25em; break-inside: avoid; }
+.req-list li::before { content: counter(rl) '.'; direction: ltr; unicode-bidi: isolate; flex: 0 0 2em; text-align: right; color: var(--muted); }
+.req-list li span { text-align: left; }
 @media (max-width: 520px) { .req-list { column-count: 1; } }
