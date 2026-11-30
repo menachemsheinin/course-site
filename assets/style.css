@@ -419,3 +419,7 @@ h2.withicon { display: flex; justify-content: space-between; align-items: center
 .plan-folder > summary { cursor: pointer; padding: 12px 16px; font-weight: 700; }
 .plan-folder[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: 14px; }
 .plan-folder > .gal { padding: 0 14px 14px; }
+.req-steps.heb { list-style-type: hebrew; }
+.req-list { margin: .3em 0 0; padding-inline-start: 2em; column-count: 2; column-gap: 24px; }
+.req-list li { margin-bottom: .25em; unicode-bidi: plaintext; break-inside: avoid; }
+@media (max-width: 520px) { .req-list { column-count: 1; } }

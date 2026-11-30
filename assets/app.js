@@ -749,7 +749,7 @@
     const reqs = item.requirements || [];
     // קבוצות דוגמאות: exampleGroups [{title, note, items}], או examples/examplesTitle/examplesNote כקבוצה אחת
     const exampleGroups = (item.exampleGroups || ((item.examples || []).length ? [{ title: item.examplesTitle, note: item.examplesNote, items: item.examples }] : [])).filter((g) => (g.items || []).length);
-    const hasDetails = !!(item.goal || item.deliverable || (item.steps || []).length || reqs.length || item.example || exampleGroups.length);
+    const hasDetails = !!((item.lists || []).length || item.goal || item.deliverable || (item.steps || []).length || reqs.length || item.example || exampleGroups.length);
     const root = h('div', { class: 'modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'דרישות תרגיל ' + n });
     const shut = () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = prev; root.remove(); };
     const onKey = (e) => { if (e.key === 'Escape' && !document.querySelector('.lb')) shut(); }; // Esc סוגר קודם את ההגדלה
@@ -762,8 +762,10 @@
       item.deliverable ? h('div', { class: 'req-block' }, h('h3', {}, 'תוצר סופי'), h('p', {}, item.deliverable)) : null,
       (item.steps || []).length
         ? h('div', { class: 'req-block' }, h('h3', {}, 'מהלך התרגיל'),
-          h('ol', { class: 'req-steps' }, item.steps.map((s) => h('li', {}, h('strong', {}, s.title), h('span', {}, s.text)))))
+          h('ol', { class: 'req-steps' + (item.stepsStyle === 'hebrew' ? ' heb' : '') }, item.steps.map((s) => h('li', {}, h('strong', {}, s.title), h('span', {}, s.text)))))
         : null,
+      ...(item.lists || []).map((l) => h('div', { class: 'req-block' }, h('h3', {}, l.title),
+        h('ol', { class: 'req-list' }, l.items.map((x) => h('li', {}, x))))),
       item.total ? h('p', { class: 'req-total' }, item.total) : null,
       item.example
         ? h('div', { class: 'req-block' }, h('h3', {}, 'דוגמה'),
