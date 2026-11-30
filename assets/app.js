@@ -758,6 +758,7 @@
       h('button', { class: 'modal-x', type: 'button', 'aria-label': 'סגירה', onclick: shut }, '✕'),
       h('h2', {}, 'דרישות תרגיל ' + n),
       item.title ? h('p', { class: 'req-title' }, item.title) : null,
+      item.part ? h('p', { class: 'req-part' }, item.part) : null,
       item.goal ? h('div', { class: 'req-block' }, h('h3', {}, 'מטרת התרגיל'), h('p', {}, item.goal)) : null,
       item.deliverable ? h('div', { class: 'req-block' }, h('h3', {}, 'תוצר סופי'), h('p', {}, item.deliverable)) : null,
       (item.steps || []).length
@@ -1013,6 +1014,7 @@
     if (dl && !isClosed() && dl.getTime() - Date.now() < 2000000000) closeTimer = setTimeout(draw, dl.getTime() - Date.now() + 500);
     refresh().then(() => { if (live) pollTimer = setInterval(() => { if (!document.hidden) refresh(); }, 30000); });
     const exTitle = (((D.exercises || {}).items || []).find((x) => x.n === ex) || {}).title;
+    const exPart = (((D.exercises || {}).items || []).find((x) => x.n === ex) || {}).part;
     let dlBox = null;
     if (dl) {
       const ico = h('span', { class: 'cd-ico' });
@@ -1021,7 +1023,7 @@
         h('span', { class: 'dl-txt' }, h('b', {}, 'מועד הגשה: '), fmtDeadline(dl)),
         h('span', { class: 'dl-left' }, 'נותר: ', countdown(dl)));
     }
-    return [subtabs, h('div', { class: 'ex-head' }, h('h1', {}, 'תרגיל ' + ex), reqBtn), exTitle ? h('p', { class: 'ex-title' }, exTitle) : null, dlBox, closedNote, info, form, grid, folderBox];
+    return [subtabs, h('div', { class: 'ex-head' }, h('h1', {}, 'תרגיל ' + ex), reqBtn), exTitle ? h('p', { class: 'ex-title' }, exTitle) : null, exPart ? h('p', { class: 'ex-part' }, exPart) : null, dlBox, closedNote, info, form, grid, folderBox];
   }
 
   /* ---------- הנחיות לתרגיל הפרזנטציה (קורס רקע) ---------- */

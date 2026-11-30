@@ -425,3 +425,4 @@ h2.withicon { display: flex; justify-content: space-between; align-items: center
 .req-list li::before { content: counter(rl) '.'; direction: ltr; unicode-bidi: isolate; flex: 0 0 2em; text-align: right; color: var(--muted); }
 .req-list li span { text-align: left; }
 @media (max-width: 520px) { .req-list { column-count: 1; } }
+.req-part, .ex-part { font-weight: 700; margin: .2em 0 .6em; }
