@@ -118,50 +118,56 @@
       "n": 4,
       "upload": false,
       "title": "צעדים ראשונים עם ריינו",
-      "part": "חלק א׳ (1.12.2026) – ניתוח גיאומטרי ומידול גושני של מבנה קיים",
-      "deliverable": "גיליון אחד: הגוף שמידלתם בהשוואה לתמונת מקור של המבנה, וסכמת בניית הגוף",
-      "stepsStyle": "hebrew",
-      "steps": [
-        { "title": "בחירת עבודה", "text": "בחרו בעבודה אחת של אחד מהאמנים / מעצבים / אדריכלים המופיעים ברשימה. העבודה שתבחרו חייבת לכלול גיאומטריה בעלת קווים מתעגלים." },
-        { "title": "רשימת הדמויות", "text": "הרשימה מופיעה מתחת לשלבים." },
-        { "title": "ניתוח הגיאומטריות הבסיסיות", "text": "נתחו (על גבי דף סקיצה או בכל דרך אחרת) את הגיאומטריות הבסיסיות המרכיבות את הצורה שבחרתם: נקודה, קו / עקומה, מישור, גוף / נפח." },
-        { "title": "מידול ב-Rhino", "text": "עבדו עם תוכנת Rhino וצרו דגם גושני של הפרויקט שבחרתם. אין חובה לשמור על קנ״מ מסוים. עבדו באופן חופשי עם הצורות כדי לקבל גיאומטריה הדומה ככל האפשר לפרויקט שבחרתם." },
-        { "title": "סכמת בניית הגוף", "text": "צרו ״סכמה״ גרפית ברורה המציגה את אופן בניית הגוף, החל מהנקודות ועד לנפח." },
-        { "title": "עריכת גיליון", "text": "ערכו גיליון ובו מופיעים: 1. הגוף שמידלתם בהשוואה לתמונת מקור של המבנה. 2. סכמת בניית הגוף." }
-      ],
-      "lists": [
+      "parts": [
         {
-          "title": "רשימת הדמויות",
-          "items": [
-            "Massimiliano Fuksas",
-            "Tadao Ando",
-            "Hargreaves Associates",
-            "Martha Schwartz",
-            "Richard Serra",
-            "Dani Karavan",
-            "Maya Lin",
-            "Nancy Holt",
-            "Mario Botta",
-            "Louis Kahn",
-            "Aldo van Eyck",
-            "Oscar Niemeyer",
-            "Félix Candela",
-            "Buckminster Fuller",
-            "Christian de Portzamparc",
-            "David Chipperfield",
-            "Heinz Isler",
-            "John Hejduk",
-            "Toyo Ito",
-            "Rifat Chadirji",
-            "David Resnick",
-            "Ram Karmi",
-            "Steven Holl",
-            "MZ Architects",
-            "C.Y. Lee & Partners",
-            "Jørn Utzon",
-            "Kathryn Gustafson"
+          "heading": "חלק א׳ (1.12.2026) – ניתוח גיאומטרי ומידול גושני של מבנה קיים",
+          "deliverable": "גיליון אחד: הגוף שמידלתם בהשוואה לתמונת מקור של המבנה, וסכמת בניית הגוף",
+          "stepsStyle": "hebrew",
+          "steps": [
+            { "title": "בחירת עבודה", "text": "בחרו בעבודה אחת של אחד מהאמנים / מעצבים / אדריכלים המופיעים ברשימה. העבודה שתבחרו חייבת לכלול גיאומטריה בעלת קווים מתעגלים." },
+            { "title": "רשימת הדמויות", "text": "הרשימה מופיעה מתחת לשלבים." },
+            { "title": "ניתוח הגיאומטריות הבסיסיות", "text": "נתחו (על גבי דף סקיצה או בכל דרך אחרת) את הגיאומטריות הבסיסיות המרכיבות את הצורה שבחרתם: נקודה, קו / עקומה, מישור, גוף / נפח." },
+            { "title": "מידול ב-Rhino", "text": "עבדו עם תוכנת Rhino וצרו דגם גושני של הפרויקט שבחרתם. אין חובה לשמור על קנ״מ מסוים. עבדו באופן חופשי עם הצורות כדי לקבל גיאומטריה הדומה ככל האפשר לפרויקט שבחרתם." },
+            { "title": "סכמת בניית הגוף", "text": "צרו ״סכמה״ גרפית ברורה המציגה את אופן בניית הגוף, החל מהנקודות ועד לנפח." },
+            { "title": "עריכת גיליון", "text": "ערכו גיליון ובו מופיעים: 1. הגוף שמידלתם בהשוואה לתמונת מקור של המבנה. 2. סכמת בניית הגוף." }
+          ],
+          "lists": [
+            {
+              "title": "רשימת הדמויות",
+              "items": [
+                "Massimiliano Fuksas",
+                "Tadao Ando",
+                "Hargreaves Associates",
+                "Martha Schwartz",
+                "Richard Serra",
+                "Dani Karavan",
+                "Maya Lin",
+                "Nancy Holt",
+                "Mario Botta",
+                "Louis Kahn",
+                "Aldo van Eyck",
+                "Oscar Niemeyer",
+                "Félix Candela",
+                "Buckminster Fuller",
+                "Christian de Portzamparc",
+                "David Chipperfield",
+                "Heinz Isler",
+                "John Hejduk",
+                "Toyo Ito",
+                "Rifat Chadirji",
+                "David Resnick",
+                "Ram Karmi",
+                "Steven Holl",
+                "MZ Architects",
+                "C.Y. Lee & Partners",
+                "Jørn Utzon",
+                "Kathryn Gustafson"
+              ]
+            }
           ]
-        }
+        },
+        { "heading": "חלק ב׳ (8.12.2026) – FOLD SHAPES" },
+        { "heading": "חלק ג׳ (15.12.2026) – גרפיקה ועריכת גיליון" }
       ],
       "requirements": []
     },

@@ -426,3 +426,7 @@ h2.withicon { display: flex; justify-content: space-between; align-items: center
 .req-list li span { text-align: left; }
 @media (max-width: 520px) { .req-list { column-count: 1; } }
 .req-part, .ex-part { font-weight: 700; margin: .2em 0 .6em; }
+.req-partbox { border: 1px solid var(--line); border-radius: var(--radius); margin: .7em 0; background: var(--surface); }
+.req-partbox > summary { cursor: pointer; padding: 10px 14px; font-weight: 700; color: var(--cc); }
+.req-partbox[open] > summary { border-bottom: 1px solid var(--line); }
+.req-partbody { padding: 4px 14px 12px; }
