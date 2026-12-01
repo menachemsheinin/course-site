@@ -52,11 +52,12 @@
     {
       "n": 6, "date": "2026-12-01",
       "bg": {
-        "topic": "Folding in Architecture: גיאומטריה עקמומית-קיפולית",
-        "summary": "דקונסטרוקטיביזם, קיפול, Paperless Studio וגל הבלובים.",
-        "presentations": 3
+        "topic": "העקומה פוגשת את המחשב",
+        "summary": "התפתחות שפת ה-NURBS – מפייר ביזייה לפרנק גרי",
+        "presentations": 3,
+        "recording": "https://ariel-ac-il.zoom.us/rec/share/FLcKqI8-0Bq3G-PgkVyfO_Ek3qXUMTGfTDZAbDbxL209PzrtPfo0aTi1jjEhgZ3U.DNylnvwYYPvi7lrY?startTime=1796108817000"
       },
-      "app": { "topic": "Rhino: פתיחת התוכנה, ממשק וניווט, ייבוא קבצי 2D", "exercise": 4, "exNote": "פתיחה" }
+      "app": { "topic": "צעדים ראשונים בריינו – מידול נפחי וסכמת בניה גיאומטרית של מבנה חדש בעל קווים מתעגלים", "recording": "https://ariel-ac-il.zoom.us/rec/share/pVM8z9KIDh-pitDOEZvKR5VPJ3FlCcPSpqFZukpMcXFKZJIzaLqCOPbbpgAw4LEw.iFjD1QniGl1bCUN2?startTime=1796117229000", "exercise": 4, "exNote": "פתיחה" }
     },
     {
       "n": 7, "date": "2026-12-08", "guest": true,
@@ -66,8 +67,8 @@
     {
       "n": 8, "date": "2026-12-15",
       "bg": {
-        "topic": "התפתחות עולם הרינדור",
-        "summary": "קטמול ופיקסאר, גרינברג וקורנל, Cornell Box ו-Utah Teapot.",
+        "topic": "Folding in Architecture: גיאומטריה עקמומית-קיפולית",
+        "summary": "דקונסטרוקטיביזם, קיפול, Paperless Studio וגל הבלובים.",
         "presentations": 3
       },
       "app": { "topic": "Rhino: שכבות, חומרים, בלוקים", "exercise": 4, "exNote": "סיום" }
