@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const FILES = ['course', 'sessions', 'presentations', 'tools', 'exercises', 'materials', 'autocad', 'checklist'];
+  const FILES = ['course', 'sessions', 'presentations', 'tools', 'exercises', 'materials', 'autocad', 'checklist', 'polls'];
   const D = {};
   const app = document.getElementById('app');
   const top = document.getElementById('top');
@@ -239,6 +239,8 @@
       )
     );
     out.push(stage);
+    const pc = pollCard();
+    if (pc) out.push(pc);
 
     (c.announcements || []).forEach((a) =>
       out.push(h('div', { class: 'note' }, h('div', { class: 'when' }, a.date || ''), h('div', {}, a.text)))
@@ -1062,6 +1064,133 @@
     app: { '': courseHome, schedule, exercises, tools, materials },
   };
 
+
+  /* ---------- סקר אנונימי: חלון קופץ בדף הראשי, כרטיס קבוע ודף מילוי (#/poll) ---------- */
+
+  const POLL_API = '/api/polls';
+  const livePoll = () => (((D.polls || {}).items || [])[0]) || null;
+  const pollOpen = (p) => !!p && (!p.deadline || Date.now() < Date.parse(p.deadline));
+  async function pollApi(method, body, id) {
+    const opts = { method, cache: 'no-store', headers: { 'X-Token': myToken() } };
+    if (body) { opts.headers['Content-Type'] = 'application/json'; opts.body = JSON.stringify({ ...body, id }); }
+    const r = await fetch(POLL_API + (method === 'GET' ? '?id=' + encodeURIComponent(id) : ''), opts);
+    let data = null;
+    try { data = await r.json(); } catch (e) { /* תשובה ריקה */ }
+    return { ok: r.ok, status: r.status, data };
+  }
+  const POLL_ERRORS = { closed: 'הסקר נסגר.', answers: 'חסרה תשובה, או שהתשובה אינה תקינה.', token: 'לא ניתן לזהות את הדפדפן. נסו לרענן את הדף.', size: 'התשובות ארוכות מדי.' };
+  const sessionGet = (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
+  const sessionSet = (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) { /* ללא אחסון: החלון יופיע שוב */ } };
+
+  // כרטיס בדף הראשי: מציג אם כבר ענו, ומאפשר לעדכן
+  function pollCard() {
+    const p = livePoll();
+    if (!pollOpen(p)) return null;
+    const sub = h('div', { class: 'small muted' }, 'נסגר ב-' + fmtDeadline(new Date(p.deadline)));
+    const btn = h('a', { class: 'btn', href: '#/poll' }, 'למילוי הסקר');
+    const card = h('div', { class: 'note poll-card' }, h('strong', {}, p.title), h('div', {}, 'אנונימי · כ-5 דקות'), sub, btn);
+    pollApi('GET', null, p.id).then((r) => { if (r.ok && r.data && r.data.answered) { btn.textContent = 'עדכון התשובות'; card.insertBefore(h('div', { class: 'upl-ok small' }, 'כבר ענית. תודה!'), sub); } }).catch(() => {});
+    return card;
+  }
+
+  // חלון קופץ: פעם אחת בכל כניסה לאתר, ורק למי שעוד לא ענה
+  async function maybePollPopup() {
+    const p = livePoll();
+    if (!pollOpen(p) || sessionGet('pollDismiss:' + p.id)) return;
+    let r;
+    try { r = await pollApi('GET', null, p.id); } catch (e) { return; }
+    if (!r.ok || !r.data || !r.data.open || r.data.answered) return;
+    if (document.querySelector('.modal') || (location.hash.replace(/^#\/?/, '') !== '')) return; // רק בדף הראשי
+    const root = h('div', { class: 'modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': p.title });
+    const shut = () => { sessionSet('pollDismiss:' + p.id, '1'); document.removeEventListener('keydown', onKey); document.body.style.overflow = prev; root.remove(); };
+    const onKey = (e) => { if (e.key === 'Escape') shut(); };
+    const prev = document.body.style.overflow;
+    root.append(h('div', { class: 'modal-card' },
+      h('button', { class: 'modal-x', type: 'button', 'aria-label': 'סגירה', onclick: shut }, '✕'),
+      h('h2', {}, p.title),
+      h('p', {}, p.intro),
+      h('p', { class: 'small muted' }, 'נסגר ב-' + fmtDeadline(new Date(p.deadline))),
+      h('div', { class: 'upl-row', style: 'margin-top:14px' },
+        h('button', { class: 'btn', type: 'button', onclick: () => { sessionSet('pollDismiss:' + p.id, '1'); document.removeEventListener('keydown', onKey); document.body.style.overflow = prev; root.remove(); location.hash = '#/poll'; } }, 'למילוי הסקר'),
+        h('button', { class: 'mini', type: 'button', onclick: shut }, 'לא עכשיו'))));
+    root.addEventListener('click', (e) => { if (e.target === root) shut(); });
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    document.body.append(root);
+  }
+
+  // דף הסקר
+  function pollPage() {
+    const p = livePoll();
+    if (!p) return [h('div', { class: 'note' }, 'אין סקר פעיל כרגע.'), h('p', {}, link('חזרה לדף הראשי', '#/'))];
+    const qs = p.questions || [];
+    const answers = {};
+    const msg = h('div', { class: 'upl-msg', role: 'status' });
+    const progress = h('p', { class: 'muted small' });
+    const send = h('button', { class: 'btn', type: 'button' }, 'שליחה');
+    const boxes = {};
+    const refreshProgress = () => {
+      const need = qs.filter((q) => !q.optional);
+      progress.textContent = 'נענו ' + need.filter((q) => answers[q.id] != null && answers[q.id] !== '').length + ' מתוך ' + need.length + ' שאלות חובה';
+    };
+    const setAns = (q, v) => { answers[q.id] = v; boxes[q.id].classList.remove('missing'); refreshProgress(); };
+    const qBox = (q, i) => {
+      let body;
+      if (q.type === 'choice') {
+        body = h('div', { class: 'pq-opts' }, q.options.map((o) => h('label', { class: 'pq-opt' },
+          h('input', { type: 'radio', name: q.id, value: o.id, onchange: () => setAns(q, o.id) }), h('span', {}, o.label))));
+      } else if (q.type === 'scale') {
+        body = h('div', { class: 'pq-scale' },
+          h('div', { class: 'pq-dots' }, [1, 2, 3, 4, 5].map((n) => h('label', { class: 'pq-dot' },
+            h('input', { type: 'radio', name: q.id, value: n, onchange: () => setAns(q, n) }), h('span', {}, String(n))))),
+          h('div', { class: 'pq-ends' }, h('span', {}, '1 – ' + q.min), q.mid ? h('span', { class: 'pq-mid' }, '3 – ' + q.mid) : null, h('span', {}, '5 – ' + q.max)));
+      } else {
+        body = h('textarea', { rows: 4, maxlength: 1000, 'aria-label': q.text, oninput: (e) => { answers[q.id] = e.target.value; refreshProgress(); } });
+      }
+      const box = h('fieldset', { class: 'pq' }, h('legend', {}, (i + 1) + '. ' + q.text + (q.optional ? ' (לא חובה)' : '')), body);
+      boxes[q.id] = box;
+      return box;
+    };
+    const form = h('div', { class: 'pq-list' }, qs.map(qBox));
+    const closed = h('div', { class: 'closed-note', role: 'status', hidden: true }, 'הסקר נסגר. תודה לכל מי שענה!');
+    const prefill = (saved) => {
+      Object.keys(saved || {}).forEach((id) => {
+        const q = qs.find((x) => x.id === id); if (!q) return;
+        answers[id] = saved[id];
+        if (q.type === 'text') boxes[id].querySelector('textarea').value = saved[id] || '';
+        else { const r = boxes[id].querySelector('input[value="' + saved[id] + '"]'); if (r) r.checked = true; }
+      });
+      refreshProgress();
+    };
+    send.addEventListener('click', async () => {
+      const missing = qs.filter((q) => !q.optional && (answers[q.id] == null || answers[q.id] === ''));
+      qs.forEach((q) => boxes[q.id].classList.toggle('missing', missing.includes(q)));
+      msg.className = 'upl-msg';
+      if (missing.length) { msg.textContent = 'נא לענות על כל שאלות החובה (' + missing.length + ' חסרות, מסומנות באדום).'; boxes[missing[0].id].scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+      send.disabled = true; msg.textContent = 'שולח…';
+      try {
+        const r = await pollApi('POST', { action: 'submit', answers }, p.id);
+        if (r.ok) { msg.className = 'upl-msg ok'; msg.textContent = 'התשובות נשמרו. תודה! אפשר לחזור ולעדכן עד סגירת הסקר.'; send.textContent = 'עדכון התשובות'; }
+        else msg.textContent = POLL_ERRORS[(r.data || {}).error] || 'השליחה נכשלה. נסו שוב.';
+      } catch (e) { msg.textContent = 'השליחה נכשלה. נסו שוב.'; }
+      send.disabled = false;
+    });
+    refreshProgress();
+    if (!pollOpen(p)) { form.hidden = true; send.hidden = true; progress.hidden = true; closed.hidden = false; }
+    else pollApi('GET', null, p.id).then((r) => {
+      if (!r.ok || !r.data) return;
+      if (!r.data.open) { form.hidden = true; send.hidden = true; progress.hidden = true; closed.hidden = false; return; }
+      if (r.data.answered) { prefill(r.data.answers); send.textContent = 'עדכון התשובות'; msg.className = 'upl-msg ok'; msg.textContent = 'כבר ענית על הסקר. אפשר לעדכן את התשובות ולשלוח שוב.'; }
+    }).catch(() => {});
+    return [
+      h('p', {}, link('← חזרה לדף הראשי', '#/')),
+      h('div', { class: 'ex-head' }, h('h1', {}, p.title)),
+      h('p', {}, p.intro),
+      h('p', { class: 'small muted' }, 'נסגר ב-' + fmtDeadline(new Date(p.deadline))),
+      closed, progress, form, h('div', { class: 'upl-row', style: 'margin:14px 0' }, send), msg,
+    ];
+  }
+
   function render() {
     const parts = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
     if (parts[0] in LEGACY) { location.replace(LEGACY[parts[0]]); return; }
@@ -1076,11 +1205,14 @@
     // דף ההנחיות שייך ללשונית "פרזנטציות"
     const tabPage = page === 'guide' ? 'presentations' : page;
     header(k, tabPage);
-    const view = k ? PAGES[k][page] : home;
+    const isPoll = parts[0] === 'poll';
+    const view = isPoll ? pollPage : (k ? PAGES[k][page] : home);
     app.replaceChildren(...view(k, parts[2]).filter(Boolean));
     startTick();
+    if (view === home) maybePollPopup();
 
     const tab = k && TABS[k].find(([p]) => p === tabPage);
+    if (isPoll) { document.title = (livePoll() ? livePoll().title : 'סקר') + ' · ' + D.course.title; window.scrollTo(0, 0); return; }
     document.title = (k ? LABEL[k] + (page ? ' · ' + (page === 'guide' ? 'הנחיות' : tab[1]) : '') + ' · ' : '') + D.course.title;
     window.scrollTo(0, 0);
   }

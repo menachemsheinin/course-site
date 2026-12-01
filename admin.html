@@ -26,6 +26,13 @@
     .adm-gal img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
     .adm-gal figcaption { padding: 6px 8px; font-size: .85rem; line-height: 1.35; }
     .adm-gal figcaption button { margin-top: 4px; }
+    .pr-q { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; margin: 0 0 10px; }
+    .pr-q h3 { margin: 0 0 6px; font-size: 1rem; line-height: 1.5; }
+    .pr-bar { display: grid; grid-template-columns: 1.6em 1fr 3.6em; gap: 8px; align-items: center; font-size: .88rem; margin: 3px 0; }
+    .pr-bar i { display: block; height: 14px; background: var(--cc, #8a4b2d); border-radius: 3px; min-width: 2px; }
+    .pr-bar.long { grid-template-columns: 1fr 3.6em; }
+    .pr-bar.long span { grid-column: 1 / -1; }
+    .pr-txt { margin: 4px 0; padding: 6px 10px; border-inline-start: 4px solid var(--line); background: #0000000a; white-space: pre-wrap; }
     .adm-dates { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); margin: 10px 0 18px; }
     .adm-dates div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 6px 12px; font-size: .92rem; }
   </style>
@@ -49,6 +56,9 @@
         <option value="1">תרגיל 1</option><option value="2">תרגיל 2</option><option value="3">תרגיל 3</option><option value="4">תרגיל 4</option><option value="5">תרגיל 5</option>
       </select> <span id="galsum"></span></p>
       <div class="adm-gal" id="agal"></div>
+      <h2>תוצאות הסקר</h2>
+      <p class="muted small"><span id="pollsum"></span> <button class="mini" type="button" id="pollrefresh">רענון</button></p>
+      <div id="pollres"></div>
     </div>
   </main>
   <script>
@@ -59,7 +69,7 @@
       let editing = null; // מזהה נושא שפתוח לו טופס עריכה
       const fmt = (iso) => new Date(iso + 'T00:00:00').toLocaleDateString('he-IL', { weekday: 'short', day: 'numeric', month: 'numeric' });
       // אותה פונקציה משמשת לשיבוץ ולגלריה: הכתובת נקבעת לפי הפעולה
-      const post = (body) => fetch(['admin-delete', 'admin-review', 'admin-list'].includes(body.action) ? '/api/gallery' : '/api/claims', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, adminKey: key }) })
+      const post = (body) => fetch(['admin-delete', 'admin-review', 'admin-list'].includes(body.action) ? '/api/gallery' : body.action === 'admin-results' ? '/api/polls' : '/api/claims', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, adminKey: key }) })
         .then(async (r) => ({ ok: r.ok, data: await r.json().catch(() => ({})) }));
       const ERR = { 'slot-full': 'התאריך מלא', slot: 'בחרו תאריך', team: 'שמות לא תקינים', admin: 'מפתח ניהול שגוי' };
 
@@ -125,6 +135,43 @@
         }));
       }
 
+      // תוצאות הסקר: ממוצעים, התפלגות ותשובות פתוחות (בלי מזהים)
+      async function loadPoll() {
+        let poll;
+        try { poll = ((await fetch('data/polls.json', { cache: 'no-store' }).then((r) => r.json())).items || [])[0]; } catch (e) { return; }
+        if (!poll) { $('pollsum').textContent = 'אין סקר מוגדר.'; return; }
+        const r = await post({ action: 'admin-results', id: poll.id });
+        if (!r.ok) { $('pollsum').textContent = 'טעינת התוצאות נכשלה.'; return; }
+        const rows = r.data.responses || [];
+        $('pollsum').textContent = poll.title + ' · ' + rows.length + ' תשובות';
+        const el = (t, c, txt) => { const x = document.createElement(t); if (c) x.className = c; if (txt != null) x.textContent = txt; return x; };
+        $('pollres').replaceChildren(...poll.questions.map((q, i) => {
+          const box = el('div', 'pr-q');
+          box.append(el('h3', '', (i + 1) + '. ' + q.text));
+          const vals = rows.map((a) => a[q.id]).filter((v) => v != null && v !== '');
+          if (q.type === 'text') {
+            if (!vals.length) box.append(el('div', 'muted small', 'אין תשובות.'));
+            vals.forEach((v) => box.append(el('div', 'pr-txt', v)));
+            return box;
+          }
+          const bar = (label, n, long) => {
+            const b = el('div', 'pr-bar' + (long ? ' long' : ''));
+            if (long) b.append(el('span', '', label)); else b.append(el('span', '', label));
+            const bg = el('div'); const f = el('i'); f.style.width = (vals.length ? Math.round((n / vals.length) * 100) : 0) + '%'; bg.append(f);
+            b.append(bg, el('span', '', n + (vals.length ? ' (' + Math.round((n / vals.length) * 100) + '%)' : '')));
+            return b;
+          };
+          if (q.type === 'scale') {
+            const nums = vals.map(Number);
+            box.append(el('div', 'small muted', 'ממוצע: ' + (nums.length ? (nums.reduce((a, b) => a + b, 0) / nums.length).toFixed(2) : '—') + ' · 1 = ' + q.min + ' · 5 = ' + q.max));
+            [1, 2, 3, 4, 5].forEach((n) => box.append(bar(String(n), nums.filter((v) => v === n).length, false)));
+          } else {
+            q.options.forEach((o) => box.append(bar(o.label, vals.filter((v) => v === o.id).length, true)));
+          }
+          return box;
+        }));
+      }
+
       function row(i, cl, slots, used) {
         const el = document.createElement('div'); el.className = 'adm-row' + (cl ? '' : ' free');
         const top = document.createElement('div'); top.className = 'top-line';
@@ -173,6 +220,8 @@
         $('panel').hidden = false;
         load();
         loadGallery();
+        loadPoll();
+        $('pollrefresh').addEventListener('click', loadPoll);
         $('gex').addEventListener('change', loadGallery);
         setInterval(() => { if (!document.hidden) { load(); loadGallery(); } }, 10000);
       });

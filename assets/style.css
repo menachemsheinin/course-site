@@ -430,3 +430,23 @@ h2.withicon { display: flex; justify-content: space-between; align-items: center
 .req-partbox > summary { cursor: pointer; padding: 10px 14px; font-weight: 700; color: var(--cc); }
 .req-partbox[open] > summary { border-bottom: 1px solid var(--line); }
 .req-partbody { padding: 4px 14px 12px; }
+/* סקר */
+.poll-card { display: grid; gap: 4px; justify-items: start; }
+.poll-card .btn { margin-top: 6px; }
+.pq { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 10px 14px 14px; margin: 0 0 14px; }
+.pq.missing { border-color: #b3261e; box-shadow: 0 0 0 2px #b3261e33; }
+.pq legend { font-weight: 700; padding: 0 6px; line-height: 1.5; }
+.pq-opts { display: grid; gap: 8px; margin-top: 6px; }
+.pq-opt { display: flex; gap: 10px; align-items: flex-start; line-height: 1.5; cursor: pointer; }
+.pq-opt input { margin-top: .4em; }
+.pq-dots { display: flex; gap: 8px; justify-content: center; margin: 8px 0 6px; }
+.pq-dot { position: relative; cursor: pointer; }
+.pq-dot input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.pq-dot span { display: flex; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--line); align-items: center; justify-content: center; font-weight: 700; background: var(--surface); }
+.pq-dot input:checked + span { background: var(--cc); color: var(--on-cc); border-color: var(--cc); }
+.pq-dot input:focus-visible + span { outline: 3px solid var(--cc); outline-offset: 2px; }
+.pq-ends { display: flex; justify-content: space-between; gap: 12px; font-size: .88rem; color: var(--muted); line-height: 1.4; }
+.pq-ends span { flex: 1; }
+.pq-ends span:last-child { text-align: end; }
+.pq-mid { text-align: center; }
+.pq textarea { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); box-sizing: border-box; }
