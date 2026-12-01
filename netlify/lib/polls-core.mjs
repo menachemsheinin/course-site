@@ -41,19 +41,30 @@ export function validate(poll, answers) {
   return out;
 }
 
+// כיוון הסקאלה: poll.scaleVersion (ברירת מחדל 1). תשובה שנשמרה בגרסה אחרת (שדה v, ברירת מחדל 1) מתהפכת (1<->5) בעת הקריאה,
+// כדי שתשובות שנשלחו לפני החלפת כיוון הסקאלה יתיישרו עם החדשות בלי פעולה ידנית.
+const curVersion = (poll) => Number(poll.scaleVersion) || 1;
+function normalized(poll, rec) {
+  if (!rec || !rec.answers) return null;
+  if ((Number(rec.v) || 1) === curVersion(poll)) return rec.answers;
+  const out = { ...rec.answers };
+  for (const q of poll.questions || []) if (q.type === 'scale' && Number.isInteger(out[q.id])) out[q.id] = 6 - out[q.id];
+  return out;
+}
+
 export async function status(store, poll, token, now = Date.now()) {
   const open = isOpen(poll, now);
   const hasToken = token && TOKEN_RE.test(token);
   const mine = hasToken ? await store.get(await keyOf(poll, token), { type: 'json' }) : null;
-  return json(200, { open, deadline: poll.deadline || null, answered: !!mine, answers: mine ? mine.answers : null });
+  return json(200, { open, deadline: poll.deadline || null, answered: !!mine, answers: normalized(poll, mine) });
 }
 
-export async function submit(store, poll, token, answers, now = Date.now()) {
+export async function submit(store, poll, token, answers, ver, now = Date.now()) {
   if (!isOpen(poll, now)) return json(403, { error: 'closed' });
   if (!token || !TOKEN_RE.test(token)) return json(400, { error: 'token' });
   const clean_ = validate(poll, answers);
   if (!clean_) return json(400, { error: 'answers' });
-  await store.setJSON(await keyOf(poll, token), { answers: clean_ });
+  await store.setJSON(await keyOf(poll, token), { answers: clean_, v: Number(ver) || 1 });
   return json(200, { ok: true });
 }
 
@@ -64,7 +75,8 @@ export async function results(store, poll, adminKey, env = {}) {
   const rows = [];
   for (const b of l.blobs || []) {
     const r = await store.get(b.key, { type: 'json' });
-    if (r && r.answers) rows.push(r.answers);
+    const a = normalized(poll, r);
+    if (a) rows.push(a);
   }
   return json(200, { count: rows.length, responses: rows });
 }

@@ -1169,7 +1169,7 @@
       if (missing.length) { msg.textContent = 'נא לענות על כל שאלות החובה (' + missing.length + ' חסרות, מסומנות באדום).'; boxes[missing[0].id].scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
       send.disabled = true; msg.textContent = 'שולח…';
       try {
-        const r = await pollApi('POST', { action: 'submit', answers }, p.id);
+        const r = await pollApi('POST', { action: 'submit', answers, v: p.scaleVersion || 1 }, p.id);
         if (r.ok) { msg.className = 'upl-msg ok'; msg.textContent = 'התשובות נשמרו. תודה! אפשר לחזור ולעדכן עד סגירת הסקר.'; send.textContent = 'עדכון התשובות'; }
         else msg.textContent = POLL_ERRORS[(r.data || {}).error] || 'השליחה נכשלה. נסו שוב.';
       } catch (e) { msg.textContent = 'השליחה נכשלה. נסו שוב.'; }

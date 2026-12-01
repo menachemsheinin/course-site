@@ -35,7 +35,7 @@ export default async (req) => {
       const b = JSON.parse(text);
       const poll = await pollOf(url.origin, String(b.id || ''));
       if (!poll) return reply(404, { error: 'poll' });
-      if (b.action === 'submit') { const r = await submit(store, poll, token, b.answers); return reply(r.status, r.body); }
+      if (b.action === 'submit') { const r = await submit(store, poll, token, b.answers, b.v); return reply(r.status, r.body); }
       if (b.action === 'admin-results') { const r = await results(store, poll, b.adminKey, env); return reply(r.status, r.body); }
       return reply(400, { error: 'action' });
     }
