@@ -433,9 +433,9 @@ h2.withicon { display: flex; justify-content: space-between; align-items: center
 /* סקר */
 .poll-card { display: grid; gap: 4px; justify-items: start; }
 .poll-card .btn { margin-top: 6px; }
-.pq { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 10px 14px 14px; margin: 0 0 14px; }
+.pq { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 14px 16px 14px; margin: 0 0 14px; }
 .pq.missing { border-color: #b3261e; box-shadow: 0 0 0 2px #b3261e33; }
-.pq legend { font-weight: 700; padding: 0 6px; line-height: 1.5; }
+.pq-title { font-size: 1rem; font-weight: 700; line-height: 1.5; margin: 0 0 4px; }
 .pq-opts { display: grid; gap: 8px; margin-top: 6px; }
 .pq-opt { display: flex; gap: 10px; align-items: flex-start; line-height: 1.5; cursor: pointer; }
 .pq-opt input { margin-top: .4em; }

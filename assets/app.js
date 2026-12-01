@@ -1147,7 +1147,7 @@
       } else {
         body = h('textarea', { rows: 4, maxlength: 1000, 'aria-label': q.text, oninput: (e) => { answers[q.id] = e.target.value; refreshProgress(); } });
       }
-      const box = h('fieldset', { class: 'pq' }, h('legend', {}, (i + 1) + '. ' + q.text + (q.optional ? ' (לא חובה)' : '')), body);
+      const box = h('div', { class: 'pq', role: 'group', 'aria-label': q.text }, h('h3', { class: 'pq-title' }, (i + 1) + '. ' + q.text + (q.optional ? ' (לא חובה)' : '')), body);
       boxes[q.id] = box;
       return box;
     };
