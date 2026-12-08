@@ -2,7 +2,7 @@
 import { getStore } from '@netlify/blobs';
 import { listItems, getImage, upload, putChunk, deleteOwn, deleteAdmin, reviewAdmin, listAdmin } from '../lib/gallery-core.mjs';
 
-const EXERCISES = 5;
+const EXERCISES = 6; // 1-5: תרגילים · 6: גלריית כיתה זמנית (liveClass ב-exercises.json)
 const MAX_REQUEST = 5500000; // מגבלת פונקציה סינכרונית של Netlify: 6MB לבקשה
 const jsonHeaders = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };
 const reply = (status, body) => new Response(JSON.stringify(body), { status, headers: jsonHeaders });

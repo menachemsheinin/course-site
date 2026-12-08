@@ -154,6 +154,7 @@
   function nextDeadline() {
     const now = Date.now();
     return ((D.exercises || {}).items || [])
+      .filter((i) => !i.liveClass)
       .map((i) => ({ n: i.n, date: deadlineOf(i) }))
       .filter((x) => x.date && x.date.getTime() > now)
       .sort((a, b) => a.date - b.date)[0] || null;
@@ -734,7 +735,8 @@
     chunk: 'העלאת הקובץ נכשלה. נסו שוב.',
     'file-size': 'הקובץ גדול מ-10MB.',
   };
-  const EXERCISE_COUNT = 5;
+  const EXERCISE_COUNT = 5; // לשוניות התרגילים
+  const EXERCISE_MAX = 6; // כולל גלריית הכיתה הזמנית (n: 6, liveClass)
   async function galleryApi(method, body, ex) {
     const opts = { method, cache: 'no-store', headers: { 'X-Token': myToken() } };
     if (body instanceof FormData) { body.append('ex', ex); opts.body = body; }
@@ -805,10 +807,11 @@
 
   // עמוד "תרגילים": לשונית לכל תרגיל (1-5) עם דרישות, העלאה וגלריה
   function exercises(k, sub) {
-    const ex = Math.min(EXERCISE_COUNT, Math.max(1, parseInt(sub, 10) || 1));
+    const ex = Math.min(EXERCISE_MAX, Math.max(1, parseInt(sub, 10) || 1));
     const dl = deadlineOf(((D.exercises || {}).items || []).find((x) => x.n === ex));
     const isLocked = ((D.exercises || {}).items || []).some((x) => x.n === ex && x.upload === false);
     const exItem = ((D.exercises || {}).items || []).find((x) => x.n === ex) || {};
+    const isClass = !!exItem.liveClass; // גלריית כיתה זמנית: בלי דרישות, רענון מהיר
     const slots = Array.isArray(exItem.slots) && exItem.slots.length ? exItem.slots : null; // סעיפים מובנים (למשל תכנית וסכמה)
     const slotLabel = (id) => ((slots || []).find((x) => x.id === id) || {}).label || '';
     const isClosed = () => !!dl && Date.now() >= dl.getTime();
@@ -1023,7 +1026,7 @@
     stopPolling();
     // ברגע שהזמן נגמר הטופס נסגר בלי רענון (setTimeout מוגבל לכ-24 ימים)
     if (dl && !isClosed() && dl.getTime() - Date.now() < 2000000000) closeTimer = setTimeout(draw, dl.getTime() - Date.now() + 500);
-    refresh().then(() => { if (live) pollTimer = setInterval(() => { if (!document.hidden) refresh(); }, 30000); });
+    refresh().then(() => { if (live) pollTimer = setInterval(() => { if (!document.hidden) refresh(); }, isClass ? 5000 : 30000); });
     const exTitle = (((D.exercises || {}).items || []).find((x) => x.n === ex) || {}).title;
     const exPart = (((D.exercises || {}).items || []).find((x) => x.n === ex) || {}).part;
     let dlBox = null;
@@ -1034,7 +1037,22 @@
         h('span', { class: 'dl-txt' }, h('b', {}, 'מועד הגשה: '), fmtDeadline(dl)),
         h('span', { class: 'dl-left' }, 'נותר: ', countdown(dl)));
     }
-    return [subtabs, h('div', { class: 'ex-head' }, h('h1', {}, 'תרגיל ' + ex), reqBtn), exTitle ? h('p', { class: 'ex-title' }, exTitle) : null, exPart ? h('p', { class: 'ex-part' }, exPart) : null, dlBox, closedNote, info, form, grid, folderBox];
+    // באנר בדף תרגיל 4: כניסה לגלריית הכיתה הזמנית, כל עוד היא פתוחה
+    const classItem = ((D.exercises || {}).items || []).find((x) => x.liveClass);
+    const classDl = classItem ? deadlineOf(classItem) : null;
+    const banner = ex === 4 && classItem && (!classDl || Date.now() < classDl.getTime())
+      ? h('a', { class: 'live-banner', href: '#/app/exercises/' + classItem.n },
+        h('span', { class: 'live-tag' }, 'בשיעור עכשיו'),
+        h('strong', {}, 'העלו את העבודה בתהליך וצפו בעבודות של כולם'),
+        h('span', {}, 'PNG / JPG / PDF · מתעדכן אוטומטית · זמני, עד סוף היום'),
+        h('span', { class: 'live-go' }, 'כניסה לגלריית הכיתה ←'))
+      : null;
+    if (isClass) {
+      return [h('p', {}, link('← חזרה לתרגיל 4', '#/app/exercises/4')), h('div', { class: 'ex-head' }, h('h1', {}, exItem.heading || 'גלריית כיתה')),
+        exTitle ? h('p', { class: 'ex-title' }, exTitle) : null, exItem.intro ? h('p', {}, exItem.intro) : null,
+        dlBox, closedNote, info, form, grid];
+    }
+    return [subtabs, h('div', { class: 'ex-head' }, h('h1', {}, 'תרגיל ' + ex), reqBtn), banner, exTitle ? h('p', { class: 'ex-title' }, exTitle) : null, exPart ? h('p', { class: 'ex-part' }, exPart) : null, dlBox, closedNote, info, form, grid, folderBox];
   }
 
   /* ---------- הנחיות לתרגיל הפרזנטציה (קורס רקע) ---------- */
