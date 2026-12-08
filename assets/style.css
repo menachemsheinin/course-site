@@ -455,3 +455,7 @@ h2.withicon { display: flex; justify-content: space-between; align-items: center
 .live-banner:hover { filter: brightness(1.08); }
 .live-tag { justify-self: start; background: #fff; color: #b3261e; font-weight: 800; font-size: .8rem; padding: 2px 10px; border-radius: 999px; }
 .live-go { margin-top: 6px; font-weight: 800; text-decoration: underline; }
+.ex-btns { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.live-mini { display: inline-flex; flex-direction: column; line-height: 1.25; font-size: .82rem; text-decoration: none; color: #b3261e; background: #fff; border: 1.5px solid #b3261e; border-radius: var(--radius); padding: 4px 12px; }
+.live-mini b { font-size: .88rem; }
+.live-mini:hover { background: #b3261e; color: #fff; }

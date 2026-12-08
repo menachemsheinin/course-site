@@ -761,6 +761,7 @@
     // תוכן של תרגיל או של חלק בתרגיל (מטרה, תוצר, שלבים, רשימות, דרישות)
     const content = (src) => [
       src.goal ? h('div', { class: 'req-block' }, h('h3', {}, 'מטרת התרגיל'), h('p', {}, src.goal)) : null,
+      (src.text || []).length ? h('div', { class: 'req-block' }, ...[].concat(src.text).map((t) => h('p', {}, t))) : null,
       src.deliverable ? h('div', { class: 'req-block' }, h('h3', {}, 'תוצר סופי'), h('p', {}, src.deliverable)) : null,
       (src.steps || []).length
         ? h('div', { class: 'req-block' }, h('h3', {}, 'מהלך התרגיל'),
@@ -1041,18 +1042,15 @@
     const classItem = ((D.exercises || {}).items || []).find((x) => x.liveClass);
     const classDl = classItem ? deadlineOf(classItem) : null;
     const banner = ex === 4 && classItem && (!classDl || Date.now() < classDl.getTime())
-      ? h('a', { class: 'live-banner', href: '#/app/exercises/' + classItem.n },
-        h('span', { class: 'live-tag' }, 'בשיעור עכשיו'),
-        h('strong', {}, 'העלו את העבודה בתהליך וצפו בעבודות של כולם'),
-        h('span', {}, 'PNG / JPG / PDF · מתעדכן אוטומטית · זמני, עד סוף היום'),
-        h('span', { class: 'live-go' }, 'כניסה לגלריית הכיתה ←'))
+      ? h('a', { class: 'live-mini', href: '#/app/exercises/' + classItem.n, title: 'גלריית כיתה זמנית' },
+        h('b', {}, 'גלריית כיתה'), h('span', {}, 'שיעור 8.12.2026'))
       : null;
     if (isClass) {
       return [h('p', {}, link('← חזרה לתרגיל 4', '#/app/exercises/4')), h('div', { class: 'ex-head' }, h('h1', {}, exItem.heading || 'גלריית כיתה')),
         exTitle ? h('p', { class: 'ex-title' }, exTitle) : null, exItem.intro ? h('p', {}, exItem.intro) : null,
         closedNote, info, form, grid];
     }
-    return [subtabs, h('div', { class: 'ex-head' }, h('h1', {}, 'תרגיל ' + ex), reqBtn), banner, exTitle ? h('p', { class: 'ex-title' }, exTitle) : null, exPart ? h('p', { class: 'ex-part' }, exPart) : null, dlBox, closedNote, info, form, grid, folderBox];
+    return [subtabs, h('div', { class: 'ex-head' }, h('h1', {}, 'תרגיל ' + ex), h('div', { class: 'ex-btns' }, banner, reqBtn)), exTitle ? h('p', { class: 'ex-title' }, exTitle) : null, exPart ? h('p', { class: 'ex-part' }, exPart) : null, dlBox, closedNote, info, form, grid, folderBox];
   }
 
   /* ---------- הנחיות לתרגיל הפרזנטציה (קורס רקע) ---------- */
