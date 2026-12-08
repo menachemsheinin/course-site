@@ -1050,7 +1050,7 @@
     if (isClass) {
       return [h('p', {}, link('← חזרה לתרגיל 4', '#/app/exercises/4')), h('div', { class: 'ex-head' }, h('h1', {}, exItem.heading || 'גלריית כיתה')),
         exTitle ? h('p', { class: 'ex-title' }, exTitle) : null, exItem.intro ? h('p', {}, exItem.intro) : null,
-        dlBox, closedNote, info, form, grid];
+        closedNote, info, form, grid];
     }
     return [subtabs, h('div', { class: 'ex-head' }, h('h1', {}, 'תרגיל ' + ex), reqBtn), banner, exTitle ? h('p', { class: 'ex-title' }, exTitle) : null, exPart ? h('p', { class: 'ex-part' }, exPart) : null, dlBox, closedNote, info, form, grid, folderBox];
   }
