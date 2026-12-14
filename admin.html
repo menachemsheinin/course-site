@@ -57,7 +57,7 @@
       </select> <span id="galsum"></span></p>
       <div class="adm-gal" id="agal"></div>
       <h2>תוצאות הסקר</h2>
-      <p class="muted small"><span id="pollsum"></span> <button class="mini" type="button" id="pollrefresh">רענון</button></p>
+      <p class="muted small"><span id="pollsum"></span> <button class="mini" type="button" id="pollrefresh">רענון</button> <button class="mini" type="button" id="pollexport">ייצוא JSON</button></p>
       <div id="pollres"></div>
     </div>
   </main>
@@ -143,6 +143,7 @@
         const r = await post({ action: 'admin-results', id: poll.id });
         if (!r.ok) { $('pollsum').textContent = 'טעינת התוצאות נכשלה.'; return; }
         const rows = r.data.responses || [];
+        window.__pollExport = { poll, responses: rows };
         $('pollsum').textContent = poll.title + ' · ' + rows.length + ' תשובות';
         const el = (t, c, txt) => { const x = document.createElement(t); if (c) x.className = c; if (txt != null) x.textContent = txt; return x; };
         $('pollres').replaceChildren(...poll.questions.map((q, i) => {
@@ -222,6 +223,12 @@
         loadGallery();
         loadPoll();
         $('pollrefresh').addEventListener('click', loadPoll);
+        $('pollexport').addEventListener('click', () => {
+          if (!window.__pollExport) return;
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([JSON.stringify(window.__pollExport, null, 1)], { type: 'application/json' }));
+          a.download = 'poll-results.json'; a.click();
+        });
         $('gex').addEventListener('change', loadGallery);
         setInterval(() => { if (!document.hidden) { load(); loadGallery(); } }, 10000);
       });
