@@ -70,17 +70,17 @@
         "topic": "סקצ'אפ - עקרונות עבודה: ייבוא מאוטוקאד, GROUP, COMPONENT, שכבות, שכפול.",
         "presentations": 3
       },
-      "app": { "topic": "עקרונות לעריכת פרזנטציה ועיצוב גליונות", "exercise": 4, "exNote": "סיום" }
+      "app": { "topic": "עקרונות לעריכת פרזנטציה ועיצוב גליונות", "exercise": 4, "exNote": "המשך" }
     },
     {
       "n": 9, "date": "2026-12-22",
       "bg": { "topic": "Folding in Architecture: גיאומטריה עקמומית-קיפולית", "summary": "דקונסטרוקטיביזם, קיפול, Paperless Studio וגל הבלובים.", "presentations": 3 },
-      "app": { "topic": "Rhino: חתך מתוך מודל", "exercise": 5, "exNote": "פתיחה" }
+      "app": { "topic": "Rhino: חתך מתוך מודל", "exercise": 4, "exNote": "סיום" }
     },
     {
       "n": 10, "date": "2026-12-29",
       "bg": { "topic": "הנפשה ופרזנטציה של פרויקטים אדריכליים בעולם דיגיטלי", "presentations": 3 },
-      "app": { "topic": "Rhino: רינדור, הנפשה וגרפיקה", "exercise": 5, "exNote": "המשך" }
+      "app": { "topic": "Rhino: רינדור, הנפשה וגרפיקה", "exercise": 5, "exNote": "פתיחה" }
     },
     {
       "n": 11, "date": "2027-01-05",
