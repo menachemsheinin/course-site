@@ -62,16 +62,15 @@
     {
       "n": 7, "date": "2026-12-08", "guest": true,
       "bg": { "topic": "הרצאת אורח", "presentations": 3 },
-      "app": { "topic": "Rhino: כלים בסיסיים", "exercise": 4, "exNote": "המשך" }
+      "app": { "topic": "סדנת אורח - שימוש במערכת RTPT ליצירת הדמיית AI", "exercise": 4, "exNote": "המשך" }
     },
     {
       "n": 8, "date": "2026-12-15",
       "bg": {
-        "topic": "Folding in Architecture: גיאומטריה עקמומית-קיפולית",
-        "summary": "דקונסטרוקטיביזם, קיפול, Paperless Studio וגל הבלובים.",
+        "topic": "סקצ'אפ - עקרונות עבודה: ייבוא מאוטוקאד, GROUP, COMPONENT, שכבות, שכפול.",
         "presentations": 3
       },
-      "app": { "topic": "Rhino: שכבות, חומרים, בלוקים", "exercise": 4, "exNote": "סיום" }
+      "app": { "topic": "עקרונות לעריכת פרזנטציה ועיצוב גליונות", "exercise": 4, "exNote": "סיום" }
     },
     {
       "n": 9, "date": "2026-12-22",
