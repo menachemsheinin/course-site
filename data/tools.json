@@ -26,7 +26,8 @@
       "items": [
         { "name": "S.A_CAD", "desc": "ממשק שרטוט", "url": "https://arch-cad-sheinin.netlify.app/" },
         { "name": "תרגול AutoCAD ראשוני", "desc": "ממשק פשוט לתרגול אוטוקאד ראשוני", "url": "https://autocad-ariel.netlify.app/" },
-        { "name": "סטודיו – מצב NURBS", "desc": "מצב NURBS בכלי הסטודיו (ניסיוני)", "url": "https://studio-sheinin.netlify.app/nurbs/" }
+        { "name": "סטודיו – מצב NURBS", "desc": "מצב NURBS בכלי הסטודיו (ניסיוני)", "url": "https://studio-sheinin.netlify.app/nurbs/" },
+        { "name": "עורך גיליונות", "desc": "ממשק לעריכת גיליונות להגשות", "url": "https://menachemsheinin.github.io/sheet-editor/" }
       ]
     }
   ]
