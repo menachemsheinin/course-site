@@ -154,7 +154,7 @@
   function nextDeadline() {
     const now = Date.now();
     return ((D.exercises || {}).items || [])
-      .filter((i) => !i.liveClass)
+      .filter((i) => !i.liveClass && !i.final)
       .map((i) => ({ n: i.n, date: deadlineOf(i) }))
       .filter((x) => x.date && x.date.getTime() > now)
       .sort((a, b) => a.date - b.date)[0] || null;
@@ -754,7 +754,7 @@
     // קבוצות דוגמאות: exampleGroups [{title, note, items}], או examples/examplesTitle/examplesNote כקבוצה אחת
     const exampleGroups = (item.exampleGroups || ((item.examples || []).length ? [{ title: item.examplesTitle, note: item.examplesNote, items: item.examples }] : [])).filter((g) => (g.items || []).length);
     const hasDetails = !!((item.parts || []).length || (item.lists || []).length || item.goal || item.deliverable || (item.steps || []).length || reqs.length || item.example || exampleGroups.length);
-    const root = h('div', { class: 'modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'דרישות תרגיל ' + n });
+    const root = h('div', { class: 'modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': item.final ? 'דרישות העבודה המסכמת' : 'דרישות תרגיל ' + n });
     const shut = () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = prev; root.remove(); };
     const onKey = (e) => { if (e.key === 'Escape' && !document.querySelector('.lb')) shut(); }; // Esc סוגר קודם את ההגדלה
     const prev = document.body.style.overflow;
@@ -781,7 +781,7 @@
     });
     root.append(h('div', { class: 'modal-card' },
       h('button', { class: 'modal-x', type: 'button', 'aria-label': 'סגירה', onclick: shut }, '✕'),
-      h('h2', {}, 'דרישות תרגיל ' + n),
+      h('h2', {}, item.final ? 'דרישות העבודה המסכמת' : 'דרישות תרגיל ' + n),
       item.title ? h('p', { class: 'req-title' }, item.title) : null,
       ...(item.parts && item.parts.length ? partBoxes : content(item)),
       item.example
@@ -808,8 +808,28 @@
 
   const REQ_ICON = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 6H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-2"/><path d="M9 12h6M9 16h4"/></svg>';
 
+  // לשוניות התרגילים + לשונית נפרדת (צבע אחר ומרווח) לעבודה המסכמת
+  function exTabs(cur) {
+    const hasFinal = ((D.exercises || {}).items || []).some((x) => x.final);
+    return h('nav', { class: 'subtabs', 'aria-label': 'תרגילים' },
+      ...Array.from({ length: EXERCISE_COUNT }, (_, i) => h('a', { href: '#/app/exercises/' + (i + 1), class: i + 1 === cur ? 'on' : '' }, 'תרגיל ' + (i + 1))),
+      hasFinal ? h('a', { href: '#/app/exercises/final', class: 'final' + (cur === 'final' ? ' on' : '') }, 'עבודה מסכמת') : null);
+  }
+
+  // עמוד "העבודה המסכמת": דרישות בלבד (בלי העלאה וגלריה)
+  function finalWork() {
+    const item = ((D.exercises || {}).items || []).find((x) => x.final) || {};
+    const ico = h('span', { class: 'req-ico' });
+    ico.innerHTML = REQ_ICON;
+    return [exTabs('final'),
+      h('div', { class: 'ex-head final-head' }, h('h1', {}, 'עבודה מסכמת'),
+        h('div', { class: 'ex-btns' }, h('button', { class: 'req-btn', type: 'button', onclick: () => openRequirements(item.n) }, ico, 'דרישות העבודה'))),
+      item.title ? h('p', { class: 'ex-title' }, item.title) : null];
+  }
+
   // עמוד "תרגילים": לשונית לכל תרגיל (1-5) עם דרישות, העלאה וגלריה
   function exercises(k, sub) {
+    if (sub === 'final') return finalWork();
     const ex = Math.min(EXERCISE_MAX, Math.max(1, parseInt(sub, 10) || 1));
     const dl = deadlineOf(((D.exercises || {}).items || []).find((x) => x.n === ex));
     const isLocked = ((D.exercises || {}).items || []).some((x) => x.n === ex && x.upload === false);
@@ -828,8 +848,7 @@
     const folderBox = h('details', { class: 'plan-folder', hidden: true }, folderSum, folderGrid);
     const imgUrl = (id, size) => GALLERY_API + '/img/' + id + '/' + size + '?ex=' + ex;
 
-    const subtabs = h('nav', { class: 'subtabs', 'aria-label': 'תרגילים' },
-      Array.from({ length: EXERCISE_COUNT }, (_, i) => h('a', { href: '#/app/exercises/' + (i + 1), class: i + 1 === ex ? 'on' : '' }, 'תרגיל ' + (i + 1))));
+    const subtabs = exTabs(ex);
     const reqIco = h('span', { class: 'req-ico' });
     reqIco.innerHTML = REQ_ICON;
     const reqBtn = h('button', { class: 'req-btn', type: 'button', onclick: () => openRequirements(ex) }, reqIco, 'דרישות התרגיל');

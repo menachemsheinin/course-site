@@ -14,6 +14,9 @@
   --c-bg-soft: #e4e9ef;
   --on-bg: #ffffff;
   /* קורס ב׳ – יישום: כתום טרקוטה */
+  --final: #2f6b4f;
+  --final-soft: #dcebe3;
+  --on-final: #ffffff;
   --c-app: #9a5a42;
   --c-app-soft: #f0e1d8;
   --on-app: #ffffff;
@@ -37,6 +40,9 @@
     --c-bg: #94adc9;
     --c-bg-soft: #1c2530;
     --on-bg: #0a1424;
+    --final: #8fcfae;
+    --final-soft: #1b2a22;
+    --on-final: #0b1c13;
     --c-app: #d19a80;
     --c-app-soft: #33241c;
     --on-app: #2a0e03;
@@ -460,3 +466,8 @@ h2.withicon { display: flex; justify-content: space-between; align-items: center
 .live-mini b { font-size: .88rem; }
 .live-mini:hover { background: #b3261e; color: #fff; }
 .req-bul li { margin-bottom: .45em; line-height: 1.55; }
+.subtabs a.final { margin-inline-start: 14px; color: var(--final); border-color: var(--final); background: var(--final-soft); font-weight: 700; }
+.subtabs a.final:hover { border-color: var(--final); filter: brightness(.96); }
+.subtabs a.final.on { background: var(--final); border-color: var(--final); color: var(--on-final); }
+.final-head h1 { color: var(--final); }
+.final-head ~ .ex-title { color: var(--final); }
