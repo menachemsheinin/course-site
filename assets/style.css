@@ -471,3 +471,25 @@ h2.withicon { display: flex; justify-content: space-between; align-items: center
 .subtabs a.final.on { background: var(--final); border-color: var(--final); color: var(--on-final); }
 .final-head h1 { color: var(--final); }
 .final-head ~ .ex-title { color: var(--final); }
+.ex-weight { margin: -.4em 0 .8em; font-size: .95rem; color: var(--muted); }
+.ex-weight b { color: var(--text); }
+.final-head { justify-content: flex-start; gap: 18px; }
+.fin-weight { background: var(--final-soft); color: var(--final); border: 1px solid var(--final); border-radius: 999px; padding: 4px 14px; font-size: .95rem; }
+.fin-weight b { font-weight: 800; }
+.fin-dl { border-inline-start-color: var(--final); background: var(--final-soft); }
+.fin-dl .cd-ico { color: var(--final); }
+.fin-via { flex-basis: 100%; }
+.fin-sec { margin: 26px 0; }
+.fin-sec h2 { font-size: 1.15rem; margin: 0 0 10px; color: var(--final); padding-bottom: 6px; border-bottom: 2px solid var(--final-soft); }
+.fin-lead { font-size: 1.1rem; margin: 0; line-height: 1.6; }
+.fin-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.fin-checks li { position: relative; padding: 10px 44px 10px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); line-height: 1.5; }
+.fin-checks li::before { content: '✓'; position: absolute; inset-inline-start: auto; right: 12px; top: 50%; transform: translateY(-50%); width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 50%; background: var(--final); color: var(--on-final); font-weight: 800; font-size: .8rem; }
+.fin-crit { display: grid; gap: 10px; }
+.fin-c { display: flex; gap: 16px; align-items: stretch; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.fin-pct { flex: 0 0 84px; display: flex; align-items: center; justify-content: center; background: var(--final); color: var(--on-final); font-size: 1.5rem; }
+.fin-ct { padding: 12px 0; flex: 1; }
+.fin-ct strong { display: block; margin-bottom: 4px; }
+.fin-ct p { margin: 0; line-height: 1.55; padding-inline-end: 14px; }
+.fin-ct .fin-note { margin-top: 6px; color: var(--muted); font-size: .92rem; }
+@media (max-width: 520px) { .fin-pct { flex-basis: 64px; font-size: 1.2rem; } }

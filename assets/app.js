@@ -816,15 +816,33 @@
       hasFinal ? h('a', { href: '#/app/exercises/final', class: 'final' + (cur === 'final' ? ' on' : '') }, 'עבודה מסכמת') : null);
   }
 
-  // עמוד "העבודה המסכמת": דרישות בלבד (בלי העלאה וגלריה)
+  // עמוד "העבודה המסכמת": כל הדרישות מוצגות ישירות בעמוד (בלי חלון), עם מועד הגשה
   function finalWork() {
     const item = ((D.exercises || {}).items || []).find((x) => x.final) || {};
-    const ico = h('span', { class: 'req-ico' });
-    ico.innerHTML = REQ_ICON;
+    const dl = deadlineOf(item);
+    const sec = (title, ...kids) => h('section', { class: 'fin-sec' }, h('h2', {}, title), ...kids);
+    let dlBox = null;
+    if (dl) {
+      const ico = h('span', { class: 'cd-ico' });
+      ico.innerHTML = TIMER_ICON;
+      dlBox = h('div', { class: 'dl-box fin-dl' }, ico,
+        h('span', { class: 'dl-txt' }, h('b', {}, 'מועד הגשה: '), fmtDeadline(dl)),
+        h('span', { class: 'dl-left' }, 'נותר: ', countdown(dl)),
+        item.submitVia ? h('span', { class: 'fin-via' }, h('b', {}, 'אופן ההגשה: '), item.submitVia) : null);
+    }
     return [exTabs('final'),
       h('div', { class: 'ex-head final-head' }, h('h1', {}, 'עבודה מסכמת'),
-        h('div', { class: 'ex-btns' }, h('button', { class: 'req-btn', type: 'button', onclick: () => openRequirements(item.n) }, ico, 'דרישות העבודה'))),
-      item.title ? h('p', { class: 'ex-title' }, item.title) : null];
+        item.weight ? h('span', { class: 'fin-weight' }, 'משקל בציון הסופי: ', h('b', {}, item.weight)) : null),
+      item.title ? h('p', { class: 'ex-title' }, item.title) : null,
+      dlBox,
+      item.deliverable ? sec('מה מגישים', h('p', { class: 'fin-lead' }, item.deliverable)) : null,
+      (item.include || []).length
+        ? sec('הגיליונות חייבים לכלול', h('ul', { class: 'fin-checks' }, item.include.map((x) => h('li', {}, x)))) : null,
+      (item.criteria || []).length
+        ? sec('דגשים וקריטריונים למתן ציון', h('div', { class: 'fin-crit' }, item.criteria.map((c) =>
+          h('div', { class: 'fin-c' },
+            h('div', { class: 'fin-pct' }, h('b', {}, c.pct + '%')),
+            h('div', { class: 'fin-ct' }, h('strong', {}, c.title), h('p', {}, c.text), c.note ? h('p', { class: 'fin-note' }, c.note) : null))))) : null];
   }
 
   // עמוד "תרגילים": לשונית לכל תרגיל (1-5) עם דרישות, העלאה וגלריה
@@ -1071,7 +1089,7 @@
         exTitle ? h('p', { class: 'ex-title' }, exTitle) : null, exItem.intro ? h('p', {}, exItem.intro) : null,
         closedNote, info, form, grid];
     }
-    return [subtabs, h('div', { class: 'ex-head' }, h('h1', {}, 'תרגיל ' + ex), h('div', { class: 'ex-btns' }, banner, reqBtn)), exTitle ? h('p', { class: 'ex-title' }, exTitle) : null, exPart ? h('p', { class: 'ex-part' }, exPart) : null, dlBox, closedNote, info, form, grid, folderBox];
+    return [subtabs, h('div', { class: 'ex-head' }, h('h1', {}, 'תרגיל ' + ex), h('div', { class: 'ex-btns' }, banner, reqBtn)), exTitle ? h('p', { class: 'ex-title' }, exTitle) : null, exItem.weight ? h('p', { class: 'ex-weight' }, 'משקל בציון הסופי: ', h('b', {}, exItem.weight)) : null, exPart ? h('p', { class: 'ex-part' }, exPart) : null, dlBox, closedNote, info, form, grid, folderBox];
   }
 
   /* ---------- הנחיות לתרגיל הפרזנטציה (קורס רקע) ---------- */
