@@ -768,7 +768,9 @@
           h('ol', { class: 'req-steps' + (src.stepsStyle === 'hebrew' ? ' heb' : '') }, src.steps.map((s) => h('li', {}, h('strong', {}, s.title), h('span', {}, s.text)))))
         : null,
       ...(src.lists || []).map((l) => h('div', { class: 'req-block' }, h('h3', {}, l.title),
-        h('ol', { class: 'req-list' }, l.items.map((x) => h('li', {}, h('span', { dir: 'ltr' }, x)))))),
+        l.bullets
+          ? h('ul', { class: 'clean req-bul' }, l.items.map((x) => h('li', {}, x)))
+          : h('ol', { class: 'req-list' }, l.items.map((x) => h('li', {}, h('span', { dir: 'ltr' }, x)))))),
       src.total ? h('p', { class: 'req-total' }, src.total) : null
     ];
     // חלקים נפתחים בלחיצה: item.parts [{ heading, ...תוכן }]
