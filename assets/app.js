@@ -768,7 +768,9 @@
           h('ol', { class: 'req-steps' + (src.stepsStyle === 'hebrew' ? ' heb' : '') }, src.steps.map((s) => h('li', {}, h('strong', {}, s.title), h('span', {}, s.text)))))
         : null,
       ...(src.lists || []).map((l) => h('div', { class: 'req-block' }, h('h3', {}, l.title),
-        l.bullets
+        l.numbered
+          ? h('ol', { class: 'req-num' }, l.items.map((x) => typeof x === 'string' ? h('li', {}, h('div', { class: 'req-num-body' }, h('span', {}, x))) : h('li', {}, h('div', { class: 'req-num-body' }, h('span', {}, x.text), (x.tags || []).length ? h('div', { class: 'req-tags' }, x.tags.map((t) => h('span', { class: 'req-tag' }, t))) : null))))
+          : l.bullets
           ? h('ul', { class: 'clean req-bul' }, l.items.map((x) => h('li', {}, x)))
           : h('ol', { class: 'req-list' }, l.items.map((x) => h('li', {}, h('span', { dir: 'ltr' }, x)))))),
       src.total ? h('p', { class: 'req-total' }, src.total) : null

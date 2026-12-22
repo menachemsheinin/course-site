@@ -493,3 +493,11 @@ h2.withicon { display: flex; justify-content: space-between; align-items: center
 .fin-ct p { margin: 0; line-height: 1.55; padding-inline-end: 14px; }
 .fin-ct .fin-note { margin-top: 6px; color: var(--muted); font-size: .92rem; }
 @media (max-width: 520px) { .fin-pct { flex-basis: 64px; font-size: 1.2rem; } }
+
+/* רשימה ממוספרת עם עיגולי מספר ותגיות (דרישות תרגיל) */
+.req-num { list-style: none; counter-reset: rn; margin: .45em 0 0; padding: 0; display: grid; gap: .7em; }
+.req-num > li { counter-increment: rn; display: flex; gap: .75em; align-items: flex-start; line-height: 1.6; }
+.req-num > li::before { content: counter(rn); flex: 0 0 1.75em; height: 1.75em; margin-top: .08em; border-radius: 50%; background: var(--cc); color: var(--on-cc); display: grid; place-items: center; font-size: .85rem; font-weight: 700; }
+.req-num-body { min-width: 0; }
+.req-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: .4em; }
+.req-tag { border: 1px solid var(--line); background: var(--cc-soft); border-radius: 999px; padding: 1px 12px; font-size: .86rem; line-height: 1.6; white-space: nowrap; }
