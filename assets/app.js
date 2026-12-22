@@ -762,14 +762,15 @@
     const content = (src) => [
       src.goal ? h('div', { class: 'req-block' }, h('h3', {}, 'מטרת התרגיל'), h('p', {}, src.goal)) : null,
       (src.text || []).length ? h('div', { class: 'req-block' }, ...[].concat(src.text).map((t) => h('p', {}, t))) : null,
-      src.deliverable ? h('div', { class: 'req-block' }, h('h3', {}, 'תוצר סופי'), h('p', {}, src.deliverable)) : null,
+      src.callout ? h('div', { class: 'req-callout' }, h('strong', {}, src.callout.title), h('span', {}, src.callout.text)) : null,
+      src.deliverable ? h('div', { class: 'req-block req-deliv' }, h('h3', {}, 'תוצר סופי'), h('p', {}, src.deliverable)) : null,
       (src.steps || []).length
         ? h('div', { class: 'req-block' }, h('h3', {}, 'מהלך התרגיל'),
           h('ol', { class: 'req-steps' + (src.stepsStyle === 'hebrew' ? ' heb' : '') }, src.steps.map((s) => h('li', {}, h('strong', {}, s.title), h('span', {}, s.text)))))
         : null,
-      ...(src.lists || []).map((l) => h('div', { class: 'req-block' }, h('h3', {}, l.title),
+      ...(src.lists || []).map((l) => h('div', { class: 'req-block' + (l.numbered ? ' req-sheet' : '') }, h('h3', {}, l.title),
         l.numbered
-          ? h('ol', { class: 'req-num' }, l.items.map((x) => typeof x === 'string' ? h('li', {}, h('div', { class: 'req-num-body' }, h('span', {}, x))) : h('li', {}, h('div', { class: 'req-num-body' }, h('span', {}, x.text), (x.tags || []).length ? h('div', { class: 'req-tags' }, x.tags.map((t) => h('span', { class: 'req-tag' }, t))) : null))))
+          ? h('ol', { class: 'req-num' }, l.items.map((x) => { const o = typeof x === 'string' ? { text: x } : x; return h('li', {}, h('div', { class: 'req-num-body' }, o.title ? h('strong', { class: 'req-it' }, o.title) : null, o.text ? h('span', { class: o.title ? 'req-it-sub' : 'req-it' }, o.text) : null, (o.tags || []).length ? h('div', { class: 'req-tags' }, o.tags.map((t) => h('span', { class: 'req-tag' }, t))) : null)); }))
           : l.bullets
           ? h('ul', { class: 'clean req-bul' }, l.items.map((x) => h('li', {}, x)))
           : h('ol', { class: 'req-list' }, l.items.map((x) => h('li', {}, h('span', { dir: 'ltr' }, x)))))),
