@@ -168,7 +168,7 @@
     const ico = h('span', { class: 'cd-ico' });
     ico.innerHTML = TIMER_ICON;
     return h('div', { class: 'dl-box submit-box' }, ico,
-      h('span', { class: 'dl-txt' }, h('b', {}, s.title + ': '), s.text + ' ', h('b', {}, fmtDeadline(dl))),
+      h('span', { class: 'dl-txt' }, h('b', {}, s.title + ': '), s.text + ' ', s.via ? h('b', { class: 'submit-via' }, s.via) : null, s.via ? ' ' : null, 'עד ', h('b', {}, fmtDeadline(dl))),
       h('span', { class: 'dl-left' }, 'נותר: ', countdown(dl)));
   }
 
