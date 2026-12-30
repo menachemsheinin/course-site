@@ -79,8 +79,8 @@
     },
     {
       "n": 10, "date": "2026-12-29",
-      "bg": { "topic": "הנפשה ופרזנטציה של פרויקטים אדריכליים בעולם דיגיטלי", "presentations": 3 },
-      "app": { "topic": "Rhino: רינדור, הנפשה וגרפיקה", "exercise": 5, "exNote": "פתיחה" }
+      "bg": { "topic": "מבוא ל-VIBECODING של דפי אינטרנט", "presentations": 3, "recording": "https://ariel-ac-il.zoom.us/rec/share/b2Lt5wYriLcCz8VhxaCXKPnijchAAehVB6N4_CQk-_xbeNt5t9wuw6TA7gfp2ZkA.94LUhTQz8Wrzwwki" },
+      "app": { "topic": "VIBE CODING ליצירת תנועה לאלמנטים תלת ממדיים + כלי לתכנון מרחב הגשה תלת מימדי", "recording": "https://ariel-ac-il.zoom.us/rec/share/b2Lt5wYriLcCz8VhxaCXKPnijchAAehVB6N4_CQk-_xbeNt5t9wuw6TA7gfp2ZkA.94LUhTQz8Wrzwwki", "exercise": 5, "exNote": "פתיחה" }
     },
     {
       "n": 11, "date": "2027-01-05",
