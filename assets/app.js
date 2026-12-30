@@ -160,6 +160,18 @@
       .sort((a, b) => a.date - b.date)[0] || null;
   }
 
+  // הודעת הגשה בולטת (קורס רקע): הכותרת, מועד ההגשה ושעון. מוגדרת ב-course.json תחת courses.bg.submit
+  function submitBox() {
+    const s = (((D.course || {}).courses || {}).bg || {}).submit;
+    if (!s || !s.deadline) return null;
+    const dl = new Date(s.deadline);
+    const ico = h('span', { class: 'cd-ico' });
+    ico.innerHTML = TIMER_ICON;
+    return h('div', { class: 'dl-box submit-box' }, ico,
+      h('span', { class: 'dl-txt' }, h('b', {}, s.title + ': '), s.text + ' ', h('b', {}, fmtDeadline(dl))),
+      h('span', { class: 'dl-left' }, 'נותר: ', countdown(dl)));
+  }
+
   /* ---------- דף הבית ---------- */
 
   // שרטוטי הרקע של דף הפתיחה: כל מחרוזת היא קו אחד שמצטייר בהדרגה
@@ -262,6 +274,7 @@
     });
 
     const out = [];
+    if (k === 'bg') { const sb = submitBox(); if (sb) out.push(sb); }
     if (nx) {
       out.push(
         h('div', { class: 'nextbox' },
@@ -533,6 +546,7 @@
 
     const out = [
       h('h1', {}, 'פרזנטציות'),
+      submitBox(),
       P.guide ? h('p', {}, h('a', { class: 'btn btn-lg', href: '#/bg/guide' }, 'הנחיות מפורטות לתרגיל הפרזנטציה ←')) : null,
     ];
     if (P.signupUrl) out.push(h('p', {}, h('a', { class: 'btn', href: P.signupUrl, target: '_blank', rel: 'noopener' }, 'רישום לנושא')));
