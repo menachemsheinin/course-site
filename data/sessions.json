@@ -86,11 +86,6 @@
       "n": 11, "date": "2027-01-05",
       "bg": { "topic": "VR", "presentations": 3 },
       "app": { "topic": "סיום תרגיל 5", "exercise": 5, "exNote": "סיום" }
-    },
-    {
-      "n": 12, "date": "2027-01-10", "kind": "makeup",
-      "bg": { "topic": "יום השלמה" },
-      "app": { "topic": "יום השלמה" }
     }
   ]
 }
